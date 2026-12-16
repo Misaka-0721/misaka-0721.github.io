@@ -1,0 +1,43 @@
+{
+  "site": "https://misaka-0721.github.io/personal_website/",
+  "name": "Cody Ren",
+  "email": "codyren82@gmail.com",
+  "github": "https://github.com/Misaka-0721",
+  "linkedin": "https://www.linkedin.com/in/baiwei-ren-61873232b",
+  "intro": "Advanced Computing student at the University of Sydney, exploring software engineering and applied AI.",
+  "university": "University of Sydney",
+  "degree": "Bachelor of Advanced Computing",
+  "majors": [
+    "Computer Science",
+    "Software Development"
+  ],
+  "graduation": "Expected graduation in December 2027",
+  "skills": {
+    "Languages": [
+      "Python",
+      "SQL",
+      "Java",
+      "C"
+    ],
+    "Applied AI": [
+      "RAG",
+      "AI agents",
+      "MCP",
+      "Ollama"
+    ],
+    "Backend & data": [
+      "FastAPI",
+      "REST APIs",
+      "PostgreSQL",
+      "pgvector",
+      "ChromaDB",
+      "SQLite"
+    ],
+    "Tools & deployment": [
+      "Git",
+      "Linux",
+      "Docker",
+      "Azure"
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+<svg font-family="Segoe UI, Arial, sans-serif" role="img" xmlns="http://www.w3.org/2000/svg" width="1336" height="950" viewBox="0 -198 1336 950">
+  <title>Legal research assistant — hybrid RAG</title>
+  <desc>Legislation is split by Act section and judgments by numbered paragraph. Both feed Chroma and SQLite. The same LLM rewrites follow-up questions and drafts answers using the results of reciprocal rank fusion.</desc>
+  <defs>
+    <marker id="arrow-index" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#08766D" />
+    </marker>
+    <marker id="arrow-search" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#285AB2" />
+    </marker>
+    <marker id="arrow-answer" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#7045AD" />
+    </marker>
+    <marker id="return-external" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M10 0 L0 5 L10 10Z" fill="#A45616" />
+    </marker>
+    <marker id="arrow-external" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#A45616" />
+    </marker>
+  </defs>
+  <g id="connections" fill="none" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M474 -120 H398" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M862 -120 H938" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M204 -54 V-33 Q204 -21 216 -21 H558 Q570 -21 570 -9 V10" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M1132 -54 V-33 Q1132 -21 1120 -21 H778 Q766 -21 766 -9 V10" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M474 78 H398" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M862 78 H938" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M204 144 V208" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M1132 144 V208" stroke="#08766D" marker-end="url(#arrow-index)" />
+    <path d="M474 276 H398" stroke="#285AB2" marker-end="url(#arrow-search)" />
+    <path d="M862 276 H938" stroke="#285AB2" marker-end="url(#arrow-search)" />
+    <path d="M204 342 V462 Q204 476 218 476 H472" stroke="#285AB2" marker-end="url(#arrow-search)" />
+    <path d="M1132 342 V462 Q1132 476 1118 476 H864" stroke="#285AB2" marker-end="url(#arrow-search)" />
+    <path d="M668 542 V606" stroke="#7045AD" marker-end="url(#arrow-answer)" />
+    <path id="llm-rewrite" d="M352 606 V587 Q352 575 364 575 H424 Q436 575 436 563 V486 M436 466 V388 Q436 376 448 376 H540 Q552 376 552 364 V344" stroke="#A45616" marker-start="url(#return-external)" marker-end="url(#arrow-external)" stroke-dasharray="8 5" />
+    <path id="llm-generation" d="M398 674 H472" stroke="#A45616" marker-end="url(#arrow-external)" marker-start="url(#return-external)" stroke-dasharray="8 5" />
+    <path d="M862 674 H938" stroke="#7045AD" marker-end="url(#arrow-answer)" />
+  </g>
+  <g id="ingestion" transform="translate(474 -186)">
+    <rect width="388" height="132" rx="16" fill="#ECF9F6" stroke="#08766D" stroke-width="1.8" />
+    <path d="M5 2 H16 L23 9 V25 H5 Z M16 2 V9 H23 M9 14 H19 M9 19 H17" transform="translate(21 20)" stroke="#08766D" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#08766D">Legal corpus ingestion</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Select Acts and citing judgments from</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">the Open Australian Legal Corpus.</text>
+  </g>
+  <g id="legislation-chunking" transform="translate(10 -186)">
+    <rect width="388" height="132" rx="16" fill="#ECF9F6" stroke="#08766D" stroke-width="1.8" />
+    <path d="M2 9 L13 2 L24 9 Z M5 12 V21 M10 12 V21 M16 12 V21 M21 12 V21 M2 25 H24" transform="translate(21 20)" stroke="#08766D" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#08766D">Legislation</text>
+    <text x="22" y="80" font-size="18" fill="#243A50">act_sections.jsonl</text>
+    <text x="22" y="106" font-size="18" font-weight="600" fill="#08766D">One chunk per Act section</text>
+  </g>
+  <g id="judgment-chunking" transform="translate(938 -186)">
+    <rect width="388" height="132" rx="16" fill="#ECF9F6" stroke="#08766D" stroke-width="1.8" />
+    <path d="M16 25 V3 H10 A6 6 0 0 0 10 15 H16 M16 3 H24 M21 3 V25" transform="translate(21 20)" stroke="#08766D" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#08766D">Judgments</text>
+    <text x="22" y="80" font-size="18" fill="#243A50">judgment_paragraphs.jsonl</text>
+    <text x="22" y="106" font-size="18" font-weight="600" fill="#08766D">One chunk per numbered paragraph</text>
+  </g>
+  <g id="chunks" transform="translate(474 12)">
+    <rect width="388" height="132" rx="16" fill="#ECF9F6" stroke="#08766D" stroke-width="1.8" />
+    <path d="M2 8 L13 2 L24 8 L13 14 Z M2 14 L13 20 L24 14 M2 20 L13 26 L24 20" transform="translate(21 20)" stroke="#08766D" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#08766D">Source chunks</text>
+    <text x="22" y="80" font-size="18" fill="#243A50">Use the same ID for each section or</text>
+    <text x="22" y="106" font-size="18" fill="#243A50">paragraph in Chroma and SQLite.</text>
+  </g>
+  <g id="chroma" transform="translate(10 12)">
+    <rect width="388" height="132" rx="16" fill="#ECF9F6" stroke="#08766D" stroke-width="1.8" />
+    <path d="M2 6 a11 4 0 1 0 22 0 a11 4 0 1 0 -22 0 M2 6 V21 C2 27 24 27 24 21 V6 M2 13 C2 19 24 19 24 13" transform="translate(21 20)" stroke="#08766D" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#08766D">Chroma vector store</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">BAAI/bge-base-en-v1.5 embeddings</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">for sections and paragraphs</text>
+  </g>
+  <g id="sqlite" transform="translate(938 12)">
+    <rect width="388" height="132" rx="16" fill="#ECF9F6" stroke="#08766D" stroke-width="1.8" />
+    <path d="M2 6 a11 4 0 1 0 22 0 a11 4 0 1 0 -22 0 M2 6 V21 C2 27 24 27 24 21 V6 M2 13 C2 19 24 19 24 13" transform="translate(21 20)" stroke="#08766D" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#08766D">SQLite + FTS5</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Structured legal data and metadata</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">with a full-text search index</text>
+  </g>
+  <g id="query" transform="translate(474 210)">
+    <rect width="388" height="132" rx="16" fill="#EEF5FF" stroke="#285AB2" stroke-width="1.8" />
+    <path d="M3 2 H24 V19 H12 L5 25 V19 H3 Z M8 8 H19 M8 13 H16" transform="translate(21 20)" stroke="#285AB2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="21" font-weight="700" fill="#285AB2">Streamlit chat</text>
+    <text x="363" y="42" text-anchor="end" font-size="16" fill="#285AB2">Optional Act filter</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">For follow-ups, the LLM uses chat</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">history to rewrite the question.</text>
+  </g>
+  <g id="vector" transform="translate(10 210)">
+    <rect width="388" height="132" rx="16" fill="#EEF5FF" stroke="#285AB2" stroke-width="1.8" />
+    <path d="M4 6 L21 12 L7 22 Z M1 6 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M18 12 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M4 22 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0" transform="translate(21 20)" stroke="#285AB2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#285AB2">Vector search</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Apply distance thresholds to vector</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">matches, then verify them in SQLite.</text>
+  </g>
+  <g id="lexical" transform="translate(938 210)">
+    <rect width="388" height="132" rx="16" fill="#EEF5FF" stroke="#285AB2" stroke-width="1.8" />
+    <path d="M2 11 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M18 18 L25 25" transform="translate(21 20)" stroke="#285AB2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#285AB2">Lexical search</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Rank keyword matches with BM25</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">and apply relevance thresholds.</text>
+  </g>
+  <g id="fusion" transform="translate(474 410)">
+    <rect width="388" height="132" rx="16" fill="#E1EDFF" stroke="#285AB2" stroke-width="1.8" />
+    <path d="M3 2 V6 Q3 10 13 15 Q23 10 23 6 V2 M13 15 V25 M8 20 L13 25 L18 20" transform="translate(21 20)" stroke="#285AB2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="21" font-weight="700" fill="#285AB2">Reciprocal rank fusion (RRF)</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Merge ranks by ID. Keep up to 5 Act</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">sections and 5 judgment paragraphs.</text>
+  </g>
+  <g id="provider" transform="translate(10 608)">
+    <rect width="388" height="132" rx="16" fill="#FFF6E8" stroke="#A45616" stroke-width="1.8" stroke-dasharray="7 5" />
+    <path d="M7 22 C-1 22 -1 11 6 11 C6 0 21 0 21 12 C28 12 28 22 21 22 Z" transform="translate(21 20)" stroke="#A45616" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#A45616">External LLM provider</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Gemini or OpenRouter</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">Ollama is available for local inference.</text>
+  </g>
+  <g id="generation" transform="translate(474 608)">
+    <rect width="388" height="132" rx="16" fill="#F5F0FF" stroke="#7045AD" stroke-width="1.8" />
+    <path d="M3 23 L5 16 L19 2 L25 8 L11 22 Z M16 5 L22 11 M15 24 H25" transform="translate(21 20)" stroke="#7045AD" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#7045AD">Answer generation</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Use numbered sources and history.</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">Skip generation if no sources qualify.</text>
+  </g>
+  <g id="verification" transform="translate(938 608)">
+    <rect width="388" height="132" rx="16" fill="#F5F0FF" stroke="#7045AD" stroke-width="1.8" />
+    <path d="M13 2 L24 6 V13 Q24 20 13 26 Q2 20 2 13 V6 Z M8 13 L12 17 L19 9" transform="translate(21 20)" stroke="#7045AD" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="60" y="42" font-size="23" font-weight="700" fill="#7045AD">Citation verification</text>
+    <text x="22" y="80" font-size="18" font-weight="400" fill="#243A50">Check citation IDs against sources</text>
+    <text x="22" y="106" font-size="18" font-weight="400" fill="#243A50">and SQLite before displaying links.</text>
+  </g>
+</svg>

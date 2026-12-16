@@ -1,0 +1,13 @@
+{
+  "name": "cody-ren-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/site.test.mjs",
+    "preview": "node tools/preview.mjs"
+  }
+}

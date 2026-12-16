@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+<title id="title">Cody Ren · Software engineering and applied AI</title>
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.3" fill="#2c293a"/></pattern>
+ <linearGradient id="fade"><stop stop-color="#0c0b10"/><stop offset=".42" stop-color="#0c0b10"/><stop offset="1" stop-color="#0c0b10" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="300" fill="#0c0b10"/>
+<rect width="1200" height="300" fill="url(#grid)"/>
+<rect width="1200" height="300" fill="url(#fade)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<g transform="translate(62 54) scale(1.25)">
+<path d="M7 7H23Q30 7 30 16T22 25H9Q2 25 2 16T9 7" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="9" cy="7" r="6" fill="#bcb3ff"/><circle cx="22" cy="25" r="5" fill="#fff"/></g>
+<text x="58" y="182" fill="#f6f5ff" font-size="82" font-weight="650" letter-spacing="-4">Cody <tspan font-family="Georgia, serif" font-weight="500" font-style="italic" fill="#bcb3ff">Ren.</tspan></text>
+<text x="62" y="233" font-size="27" fill="#cfccdc">Software engineering &amp; applied AI</text>
+<g stroke="#bcb3ff" stroke-width="2.5" fill="none"><path d="M699 136H898M699 136C850 136 758 55 898 55M699 136C850 136 758 217 898 217"/></g>
+<path d="M1092 217H1118Q1130 217 1130 229V251Q1130 264 1118 264H669Q656 264 656 251V191M650 199L656 190L662 199" fill="none" stroke="#91cbb6" stroke-dasharray="5 4" stroke-width="2"/>
+<rect x="613" y="93" width="86" height="86" rx="17" fill="#bcb3ff"/>
+<path d="M643 120H669Q679 120 679 130V146Q679 155 669 155H643Q633 155 633 146V130Q633 120 643 120ZM656 120V112M651 112H661M647 134V141M665 134V141" fill="none" stroke="#201933" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(898 55)"><rect y="-26" width="194" height="52" rx="11" fill="#17161e" stroke="#bcb3ff"/><circle r="4" fill="#bcb3ff"/><text x="18" y="7" fill="#e4e1f4" font-family="Consolas, monospace" font-size="19">list_projects()</text></g>
+<g transform="translate(898 136)"><rect y="-26" width="194" height="52" rx="11" fill="#17161e" stroke="#575267"/><circle r="4" fill="#bcb3ff"/><text x="18" y="7" fill="#e4e1f4" font-family="Consolas, monospace" font-size="19">get_profile()</text></g>
+<g transform="translate(898 217)"><rect y="-26" width="194" height="52" rx="11" fill="#17161e" stroke="#575267"/><circle r="4" fill="#bcb3ff"/><text x="18" y="7" fill="#e4e1f4" font-family="Consolas, monospace" font-size="19">get_contact()</text></g>
+</g></svg>

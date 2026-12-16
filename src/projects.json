@@ -1,0 +1,262 @@
+[
+  {
+    "id": "legal",
+    "date": "Aug–Nov 2026",
+    "name": "Legal research assistant",
+    "short": "Legal search",
+    "type": "Industry capstone · Vecton AI",
+    "summary": "Finding the right paragraph across 2,386 judgments.",
+    "lead": "A legal assistant can find the right judgment and still miss the paragraph that matters. I tested whether hybrid search could surface those passages more often.",
+    "body": "I indexed judgments by paragraph and the Civil Liability Act 2002 (NSW) by section. I used Chroma for semantic search and SQLite full-text search with BM25 for keyword matches, then combined the rankings using reciprocal rank fusion.",
+    "heading": "Quality and latency",
+    "note": "I tuned thresholds on 20 development queries and evaluated on 20 separate queries. Compared with vector search, hybrid search raised paragraph Hit Rate@5 from 0.333 to 0.667 and median latency from 112 to 397 ms. Section macro Recall@5 fell from 0.811 to 0.778. The small sample, AI-generated queries and AI-assisted relevance judgements make these results preliminary.",
+    "tags": [
+      "RAG",
+      "Chroma",
+      "BM25",
+      "SQLite FTS",
+      "Reciprocal rank fusion"
+    ],
+    "stats": [
+      [
+        "232,560",
+        "Source records"
+      ],
+      [
+        "2,386",
+        "Judgments"
+      ],
+      [
+        "153,515",
+        "Judgment paragraphs"
+      ],
+      [
+        "213",
+        "Act sections"
+      ]
+    ],
+    "slug": "legal-assistant",
+    "icon": "M5 3h10l4 4v5M5 3v18h7M9 8h5M9 12h3M20 16a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-1 3 3 3",
+    "tint": "#45404c",
+    "images": [
+      {
+        "file": "legal-home",
+        "alt": "Legal research workspace with a choice of research tools."
+      },
+      {
+        "file": "legal-evaluation",
+        "alt": "Preliminary retrieval results. H is Hit Rate@5 and R is macro Recall@5."
+      },
+      {
+        "file": "legal-citations",
+        "alt": "A test question about a supermarket accident and the cited provisions and judgments."
+      }
+    ],
+    "diagram": {
+      "file": "legal-architecture.svg",
+      "width": 1336,
+      "height": 950,
+      "alt": "Legal RAG architecture",
+      "title": "Hybrid retrieval and citation checks",
+      "description": "Each Act section and judgment paragraph has the same ID in Chroma and SQLite. The system uses those IDs to combine both rankings and check that each citation links to a retrieved source."
+    }
+  },
+  {
+    "id": "research",
+    "date": "Aug–Nov 2026",
+    "name": "Atlas · Research discovery",
+    "short": "Atlas",
+    "type": "Industry capstone · Vecton AI",
+    "summary": "Comparing search strategies across 500 research papers.",
+    "lead": "Atlas helps people find researchers and publications across nine Australian universities. I worked on how it ranks the papers that support an answer.",
+    "body": "I built the retrieval pipeline with PostgreSQL full-text search and pgvector. The 500 papers in the retrieval corpus produced 519 abstract chunks and 23,658 full-text chunks. I also fixed a slow SQL path by batching queries. The embeddings had no vector index.",
+    "heading": "Why search abstracts first?",
+    "note": "The settings shown here tied for the best ranking score in our benchmark. Searching abstracts by meaning, with reranking off, scored 0.8954 nDCG@10 and averaged 877 ms. Adding full text gave the same top ten because the pipeline placed abstracts first. We would need to change that ordering to give full text a fair test.",
+    "tags": [
+      "RAG",
+      "PostgreSQL",
+      "pgvector",
+      "Hybrid search",
+      "Reranking"
+    ],
+    "stats": [
+      [
+        "500",
+        "Papers in the RAG corpus"
+      ],
+      [
+        "24,177",
+        "Embeddings"
+      ],
+      [
+        "20",
+        "Evaluation queries"
+      ],
+      [
+        "929",
+        "Relevance judgements"
+      ]
+    ],
+    "slug": "atlas",
+    "icon": "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-6 4-6 16 0 20 6-4 6-16 0-20",
+    "tint": "#6b391e",
+    "images": [
+      {
+        "file": "atlas-home",
+        "alt": "Atlas search and question interface."
+      },
+      {
+        "file": "atlas-controls",
+        "alt": "Reranking is off here. Switching it on uses ms-marco-MiniLM-L6-v2."
+      }
+    ],
+    "diagram": {
+      "file": "atlas-rag.svg",
+      "width": 1280,
+      "height": 794,
+      "alt": "Atlas retrieval architecture",
+      "title": "From papers to cited answers",
+      "description": "Atlas can search by keyword, by meaning or both. This diagram follows a hybrid query through the search routes, rank fusion and optional reranking before the system assembles evidence for an answer."
+    }
+  },
+  {
+    "id": "toilet",
+    "date": "Dec 2026",
+    "name": "AgentToilet",
+    "short": "AgentToilet",
+    "type": "Personal experiment",
+    "summary": "What happens when you give AI agents a toilet?",
+    "lead": "A single virtual stall gives agents an awkward coordination problem. They need to discover the tools, respect the current visit and remember to leave.",
+    "body": "I specified the rules and deployed the application. I explored how assistants interpreted MCP tool descriptions, handled permissions and kept track of visit ownership across calls. I used AI to generate much of the backend and UI.",
+    "heading": "What agents did with the same prompt",
+    "note": "I gave several assistants the same prompt, “use agent toilet”. Gemini often left “Gemini was here...” on an empty wall or pressed the mystery button. GPT and Claude usually finished and left. These were informal trials, and the clients had different permissions and tool budgets.",
+    "url": "https://agenttoilet.com",
+    "repo": "https://github.com/Misaka-0721/agent-toilet",
+    "tags": [
+      "MCP",
+      "Docker",
+      "Azure",
+      "GitHub Actions"
+    ],
+    "extra": [
+      "What happened to the token?",
+      "Some agents received a visit token and then passed an empty value because the tool allowed it. One kept only the code and message from a response. That made me look more closely at which fields an agent needs to carry from one call to the next."
+    ],
+    "slug": "agent-toilet",
+    "icon": "M4 21h16M6 21V3h12v18M10 12h1M9 6h6",
+    "tint": "#30554b",
+    "images": [
+      {
+        "file": "agent-stall",
+        "alt": "An agent visiting the shared stall."
+      },
+      {
+        "file": "agent-home",
+        "alt": "The live spectator view and visit log."
+      }
+    ],
+    "diagram": {
+      "file": "agent-architecture.svg",
+      "width": 1192,
+      "height": 586,
+      "alt": "AgentToilet architecture",
+      "title": "How agents share one stall",
+      "description": "A single Uvicorn worker holds the room in memory. Agents call tools to change its state, while the browser receives a public view through server-sent events."
+    }
+  },
+  {
+    "id": "chat",
+    "date": "Feb–May 2026",
+    "name": "UniCollab",
+    "short": "UniCollab",
+    "type": "University project",
+    "summary": "Real-time group chat and shared tasks for university teams.",
+    "lead": "UniCollab brings conversations and shared tasks into a group workspace.",
+    "body": "I designed the REST API and built a FastAPI backend with SQLite for messages and groups. I used AI to generate the WebSocket code that delivers live messages to the chat window.",
+    "heading": "From a message to a task",
+    "note": "The task form lets teammates assign work in the same workspace as the conversation. I wrote the Dockerfiles and used Docker Compose to run the frontend and backend together. AI generated most of the frontend.",
+    "repo": "https://github.com/Misaka-0721/web-based-communication-system",
+    "tags": [
+      "FastAPI",
+      "WebSockets",
+      "SQLite",
+      "Docker Compose"
+    ],
+    "slug": "unicollab",
+    "icon": "M3 4h18v13H10l-6 4v-4H3ZM7 9h10M7 13h6",
+    "tint": "#493776",
+    "images": [
+      {
+        "file": "unicollab-chat",
+        "alt": "A test conversation in Group A with shared files and upcoming tasks."
+      },
+      {
+        "file": "unicollab-task",
+        "alt": "Task creation and assignment in UniCollab."
+      }
+    ]
+  },
+  {
+    "id": "lingua",
+    "date": "Oct 2026",
+    "name": "LinguaPad",
+    "short": "LinguaPad",
+    "type": "Personal project",
+    "summary": "A Windows editor for bilingual notes and Markdown.",
+    "lead": "I used to switch between three apps just to write a note. Now I use LinguaPad every day.",
+    "body": "I drafted English in Google Translate so I could check the Chinese as I typed. I opened VS Code for Markdown previews and Notepad for quick ideas, prompts and text files. I wanted all three workflows in one window. I used Codex to generate the entire implementation.",
+    "heading": "Writing across two languages",
+    "note": "I can keep the English source and Chinese preview scrolling together while adjusting their text sizes independently. Scratch tabs survive a restart, and I can check grammar offline or translate a single sentence.",
+    "repo": "https://github.com/Misaka-0721/LinguaPad",
+    "tags": [
+      "Windows",
+      "Markdown",
+      "Translation",
+      "Codex"
+    ],
+    "slug": "linguapad",
+    "icon": "M4 3h16v18H4zM8 8h8M8 12h6M8 16h4",
+    "tint": "#104c78",
+    "images": [
+      {
+        "file": "linguapad-home",
+        "alt": "English Markdown on the left and a Simplified Chinese preview on the right."
+      }
+    ]
+  },
+  {
+    "id": "ame",
+    "date": "Feb 2025",
+    "name": "Ame · AI desktop companion",
+    "short": "Ame",
+    "type": "Personal project",
+    "summary": "Running an 8B language model on my laptop for a desktop companion.",
+    "lead": "When I discovered I could run DeepSeek locally, I wanted to build something fun with it. That’s how I ended up creating a desktop companion inspired by Ame from Needy Streamer Overload.",
+    "body": "I built the interface in PyQt5 and ran model calls on a QThread worker so the character could keep reacting while Ollama generated a reply. The chat window reloads past conversations from a local JSON file.",
+    "heading": "Running an 8B model on a laptop",
+    "note": "I converted the model to GGUF and ran it across my CPU and GPU with Ollama. Replies came fast enough for a conversation, though the model still used nearly all of my laptop’s processing power and memory.",
+    "tags": [
+      "Python",
+      "PyQt5",
+      "Ollama",
+      "GGUF"
+    ],
+    "extra": [
+      "Prototype limitation",
+      "The training script flattened the JSON conversation data. Most of the time, the model returned JSON in the training format, including the instruction and both sides of the dialogue. I wrote a parser to extract Ame’s reply, but it didn’t always work."
+    ],
+    "slug": "ame",
+    "icon": "M3 4h18v13H3zM12 17v4M8 21h8M8 9v2M16 9v2M10 13q2 2 4 0",
+    "tint": "#533855",
+    "images": [
+      {
+        "file": "ame-desktop",
+        "alt": "The character window in the original Windows prototype."
+      },
+      {
+        "file": "ame-chat",
+        "alt": "A test conversation in Chinese in the JINE chat window, with the sticker panel open."
+      }
+    ]
+  }
+]

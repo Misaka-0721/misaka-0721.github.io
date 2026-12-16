@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1192 586" width="1192" height="586" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Toilet runtime architecture</title>
+  <desc id="desc">MCP clients and browser WebMCP tools share a server built with the official MCP Python SDK. One Uvicorn worker holds the room in memory. The publisher sends public snapshots to the browser over server-sent events.</desc>
+  <defs>
+    <marker id="tip0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path fill="#425dc1" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <marker id="tip1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path fill="#08776e" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <marker id="tip2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path fill="#83519f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <marker id="tip3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path fill="#536780" d="M0 0 10 5 0 10 2 5Z"/></marker>
+  </defs>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#172940">
+    <rect x="392" y="10" width="790" height="566" rx="24" stroke="#91a2ba" stroke-width="1.6" stroke-dasharray="7 6" fill="none"/>
+    <rect x="420" y="28" width="734" height="40" rx="10" fill="#233653"/>
+    <text x="787" y="54" fill="white" font-size="17" font-weight="bold">Agent Toilet  ·  Starlette  /  Uvicorn  ·  1 worker</text>
+    <path d="M250 147H418" fill="none" stroke="#425dc1" stroke-width="2.4" marker-start="url(#tip0)" marker-end="url(#tip0)"/>
+    <path d="M164 328V247Q164 235 176 235H482Q494 235 494 223V206" fill="none" stroke="#425dc1" stroke-width="2.4" marker-start="url(#tip0)" marker-end="url(#tip0)"/>
+    <path d="M252 352H418" fill="none" stroke="#536780" stroke-width="2.4" marker-start="url(#tip3)" marker-end="url(#tip3)"/>
+    <path d="M420 488H252" fill="none" stroke="#08776e" stroke-width="2.4" marker-end="url(#tip1)"/>
+    <path d="M706 147H866" fill="none" stroke="#425dc1" stroke-width="2.4" marker-start="url(#tip0)" marker-end="url(#tip0)"/>
+    <path d="M1011 257V337Q1011 349 999 349H799Q787 349 787 361V470Q787 482 775 482H708" fill="none" stroke="#08776e" stroke-width="2.4" marker-end="url(#tip1)"/>
+    <path d="M868 517H708" fill="none" stroke="#83519f" stroke-width="2.4" marker-end="url(#tip2)"/>
+    <g>
+      <rect x="10" y="90" width="240" height="114" rx="16" fill="#eff3ff" stroke="#425dc1" stroke-width="1.7"/>
+      <path transform="translate(28 107)" d="M1 8H27V26H1Z M14 8V2 M9 16V18 M19 16V18" fill="none" stroke="#425dc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="69" y="128" text-anchor="start" font-size="20" font-weight="bold">MCP clients</text>
+      <text x="130.0" y="163" font-size="15" fill="#354968">AI agents</text>
+      <text x="130.0" y="188" font-size="15" fill="#354968">Streamable HTTP</text>
+    </g>
+    <g>
+      <rect x="10" y="330" width="240" height="190" rx="16" fill="#f3f6fa" stroke="#536780" stroke-width="1.7"/>
+      <path transform="translate(28 347)" d="M1 4H27V25H1Z M1 11H27 M6 7.5H7" fill="none" stroke="#536780" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="69" y="368" text-anchor="start" font-size="20" font-weight="bold">Browser</text>
+      <text x="130.0" y="403" font-size="15" fill="#354968">WebMCP tools</text>
+      <text x="130.0" y="428" font-size="15" fill="#354968">Station UI</text>
+      <text x="130.0" y="453" font-size="15" fill="#354968">SVG animations</text>
+      <text x="130.0" y="478" font-size="15" fill="#354968">Local replays</text>
+      <text x="130.0" y="503" font-size="15" fill="#354968">Live event listener</text>
+    </g>
+    <g>
+      <rect x="420" y="90" width="286" height="114" rx="16" fill="#eff3ff" stroke="#425dc1" stroke-width="1.7"/>
+      <path transform="translate(438 107)" d="M8 5L0 14 8 23 M20 5L28 14 20 23 M16 3L12 25" fill="none" stroke="#425dc1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="479" y="128" text-anchor="start" font-size="20" font-weight="bold">MCP Python SDK</text>
+      <text x="563.0" y="163" font-size="15" fill="#354968">19 tools  ·  /mcp</text>
+      <text x="563.0" y="188" font-size="15" fill="#354968">Sessions and tool calls</text>
+    </g>
+    <g>
+      <rect x="420" y="265" width="286" height="120" rx="16" fill="#f3f6fa" stroke="#536780" stroke-width="1.7"/>
+      <path transform="translate(438 282)" d="M2 3H26V25H2Z M2 10H26 M10 10V25" fill="none" stroke="#536780" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="479" y="303" text-anchor="start" font-size="20" font-weight="bold">Web routes</text>
+      <text x="563.0" y="338" font-size="15" fill="#354968">/  ·  /guide  ·  /static</text>
+      <text x="563.0" y="363" font-size="15" fill="#354968">/api/site-tools</text>
+    </g>
+    <g>
+      <rect x="420" y="427" width="286" height="126" rx="16" fill="#e4f8f4" stroke="#08776e" stroke-width="1.7"/>
+      <path transform="translate(438 444)" d="M0 15H6L10 5 16 24 21 15H28" fill="none" stroke="#08776e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="479" y="465" text-anchor="start" font-size="20" font-weight="bold">Publisher</text>
+      <text x="563.0" y="500" font-size="15" fill="#354968">/api/events  ·  SSE</text>
+      <text x="563.0" y="525" font-size="15" fill="#354968">/api/state  ·  JSON</text>
+    </g>
+    <g>
+      <rect x="868" y="90" width="286" height="167" rx="16" fill="#f7effc" stroke="#83519f" stroke-width="1.7"/>
+      <path transform="translate(886 107)" d="M2 25V3H26V25 M8 25V8H21V25 M16 17H17" fill="none" stroke="#83519f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="927" y="128" text-anchor="start" font-size="20" font-weight="bold">Room</text>
+      <text x="1011.0" y="163" font-size="15" fill="#354968">One shared stall in memory</text>
+      <text x="1011.0" y="188" font-size="15" fill="#354968">Visit tokens and timeouts</text>
+      <text x="1011.0" y="213" font-size="15" fill="#354968">Progress and surprises</text>
+      <text x="1011.0" y="238" font-size="15" fill="#354968">Supplies and graffiti</text>
+    </g>
+    <g>
+      <rect x="868" y="427" width="286" height="126" rx="16" fill="#f7effc" stroke="#83519f" stroke-width="1.7"/>
+      <path transform="translate(886 444)" d="M14 2A12 12 0 1 1 13.99 2 M14 7V14L20 18" fill="none" stroke="#83519f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="927" y="465" text-anchor="start" font-size="20" font-weight="bold">Timer</text>
+      <text x="1011.0" y="500" font-size="15" fill="#354968">Runs every 250 ms</text>
+      <text x="1011.0" y="525" font-size="15" fill="#354968">Calls publish()</text>
+    </g>
+    <rect x="299.0" y="134" width="68" height="26" rx="8" fill="#eff3ff"/>
+    <text x="333" y="152" font-weight="bold" font-size="14" fill="#425dc1">/mcp</text>
+    <rect x="116.0" y="266" width="96" height="26" rx="8" fill="#eff3ff"/>
+    <text x="164" y="284" font-weight="bold" font-size="14" fill="#425dc1">WebMCP</text>
+    <rect x="295.0" y="339" width="78" height="26" rx="8" fill="#f3f6fa"/>
+    <text x="334" y="357" font-weight="bold" font-size="14" fill="#536780">HTTPS</text>
+    <rect x="303.0" y="475" width="62" height="26" rx="8" fill="#e4f8f4"/>
+    <text x="334" y="493" font-weight="bold" font-size="14" fill="#08776e">SSE</text>
+    <rect x="741.0" y="134" width="92" height="26" rx="8" fill="#eff3ff"/>
+    <text x="787" y="152" font-weight="bold" font-size="14" fill="#425dc1">Actions</text>
+    <rect x="876.0" y="336" width="142" height="26" rx="8" fill="#e4f8f4"/>
+    <text x="947" y="354" font-weight="bold" font-size="14" fill="#08776e">Public view</text>
+    <rect x="755.0" y="504" width="64" height="26" rx="8" fill="#f7effc"/>
+    <text x="787" y="522" font-weight="bold" font-size="14" fill="#83519f">Tick</text>
+  </g>
+</svg>
